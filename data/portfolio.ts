@@ -208,10 +208,10 @@ export const toolkitContent = {
   eyebrow: "02 / TECHNICAL EXPERTISE",
   heading: "THE ENGINEERING TOOLKIT",
   supportingText:
-    "Technologies and tools I use to build complete digital products.",
+    "Technologies and tools I use to design, develop, and deploy complete digital products.",
   primaryStackLabel: "MY PRIMARY STACK",
   primaryStack: [
-    "React",
+    "React.js",
     "TypeScript",
     "Node.js",
     "Express.js",
@@ -296,10 +296,10 @@ export const toolkitContent = {
 };
 
 export const experienceContent = {
-  eyebrow: "03 / BACKGROUND",
+  eyebrow: "03 / PROFESSIONAL JOURNEY",
   heading: "EXPERIENCE & EDUCATION",
   supportingText:
-    "Industry internship experience paired with a Computer Engineering foundation.",
+    "Professional experience and academic foundations shaping my engineering journey.",
   experience: {
     id: "holistic-infosystem",
     role: "Software Developer Intern",
@@ -310,8 +310,8 @@ export const experienceContent = {
       "Worked with Oracle Integration Cloud, BI Publisher, Oracle Fusion integrations, and SQL while supporting enterprise integration troubleshooting, testing, and migration activities.",
     keyAreas: [
       "Oracle Integration Cloud",
-      "BI Publisher",
       "Oracle Fusion Integrations",
+      "BI Publisher",
       "SQL",
       "Integration troubleshooting",
       "Testing and migration activities",
@@ -320,8 +320,8 @@ export const experienceContent = {
   education: {
     degree: "B.E. Computer Engineering",
     institution: "Shivajirao S. Jondhale College of Engineering & Technology",
-    duration: "2022–2026",
-    location: "Mumbai, Maharashtra",
+    duration: "2022 – 2026",
+    location: "Mumbai, Maharashtra, India",
   } satisfies EducationItem,
 };
 

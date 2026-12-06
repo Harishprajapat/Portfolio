@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  ChevronDown,
+  ArrowUpRight,
   Cloud,
   Code2,
   Cpu,
@@ -264,211 +263,134 @@ function TechIcon({ name, className }: { name: string; className?: string }) {
 }
 
 export function Toolkit() {
-  const [openId, setOpenId] = useState<string>("frontend");
-
-  const toggle = (id: string) => setOpenId((prev) => (prev === id ? "" : id));
-
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.045 } },
+  const reduceMotion = useReducedMotion();
+  const primaryIconHover = reduceMotion ? "" : "[@media(hover:hover)]:group-hover/primary:-translate-y-0.5";
+  const technologyIconHover = reduceMotion ? "" : "[@media(hover:hover)]:group-hover/technology:-translate-y-0.5";
+  const arrowHover = reduceMotion
+    ? "[@media(hover:hover)]:group-hover/category:text-[#E65336]"
+    : "[@media(hover:hover)]:group-hover/category:translate-x-0.5 [@media(hover:hover)]:group-hover/category:-translate-y-0.5 [@media(hover:hover)]:group-hover/category:text-[#E65336]";
+  const cardVariants = {
+    hidden: { opacity: 0, y: 12 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } },
   } as const;
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 8 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.28, ease: "easeOut" as const },
-    },
+  const gridVariants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.075, delayChildren: 0.03 } },
   } as const;
 
   return (
     <section
       id="toolkit"
       aria-labelledby="toolkit-heading"
-      className="bg-[#F5F1E8] py-20 text-[#171717] sm:py-28 lg:py-32"
+      className="bg-[#F5F1E8] py-16 text-[#171717] sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 grid grid-cols-1 items-end gap-6 border-b border-[#D8D2C7] pb-10 lg:mb-12 lg:grid-cols-12"
+          className="mb-8 grid grid-cols-1 items-end gap-4 border-b border-[#D8D2C7] pb-6 sm:mb-9 sm:pb-7 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12"
         >
-          <div className="lg:col-span-7">
-            <span className="mb-3 block font-mono text-xs tracking-[0.18em] text-[#5C5852]">
+          <div>
+            <span className="mb-3 block font-mono text-[10px] tracking-[0.16em] text-[#69645C] sm:text-[11px]">
               {toolkitContent.eyebrow}
             </span>
             <h2
               id="toolkit-heading"
-              className="font-display text-[clamp(2.3rem,5.5vw,4.75rem)] font-normal uppercase leading-[0.92] tracking-[-0.03em] text-[#171717]"
+              className="font-display text-[clamp(2.5rem,5.1vw,4.6rem)] font-bold uppercase leading-[0.92] tracking-[-0.06em]"
             >
               {toolkitContent.heading}
             </h2>
           </div>
-          <div className="lg:col-span-5 lg:pb-1">
-            <p className="max-w-md font-sans text-base leading-relaxed text-[#171717]/80">
-              {toolkitContent.supportingText}
-            </p>
-          </div>
+          <p className="max-w-[430px] text-[14px] leading-[1.7] text-[#4B4740] sm:text-base lg:justify-self-end">
+            {toolkitContent.supportingText}
+          </p>
         </motion.div>
 
-        {/* Primary Stack Highlight Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.16 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 flex flex-col justify-between gap-4 border border-[#D8D2C7] bg-[#FAF9F6] px-5 py-4 sm:flex-row sm:items-center sm:px-6"
+          className="relative mb-8 overflow-hidden border border-[#D8D2C7] bg-[#FAF9F6] p-5 sm:mb-9 sm:p-6"
         >
-          <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 bg-[#E65336]" aria-hidden="true" />
-            <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#171717]">
+          <span aria-hidden="true" className="absolute left-0 top-0 h-1 w-16 bg-[#E65336]" />
+          <div className="mb-4 flex flex-col gap-1 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
+            <h3 className="font-mono text-[10px] font-medium tracking-[0.16em] text-[#5C5852] sm:text-[11px]">
               {toolkitContent.primaryStackLabel}
-            </span>
+            </h3>
+            <p className="text-xs text-[#777168]">The tools at the core of my work</p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs tracking-[0.08em] text-[#171717]">
-            {toolkitContent.primaryStack.map((item, idx) => (
-              <span key={item} className="inline-flex items-center gap-3">
-                <span className="font-medium">{item}</span>
-                {idx < toolkitContent.primaryStack.length - 1 && (
-                  <span className="text-[#E65336]" aria-hidden="true">
-                    ·
-                  </span>
-                )}
-              </span>
+          <ul className="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-8 lg:gap-x-11">
+            {toolkitContent.primaryStack.map((technology) => (
+              <li key={technology} className="group/primary inline-flex min-h-10 items-center gap-2.5 sm:gap-3">
+                <span className={`flex h-9 w-9 items-center justify-center text-[#26231F] transition-transform duration-200 motion-reduce:transition-none ${primaryIconHover}`}>
+                  <TechIcon name={technology} className="h-5 w-5" />
+                </span>
+                <span className="font-display text-[15px] font-semibold tracking-[-0.02em] text-[#171717] sm:text-base">
+                  {technology}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </motion.div>
 
-        {/* Interactive Accordion Categories */}
-        <div className="border-t border-[#D8D2C7]">
-          {toolkitContent.categories.map((cat, catIdx) => {
-            const isOpen = openId === cat.id;
-            const panelId = `toolkit-panel-${cat.id}`;
+        <motion.div
+          variants={gridVariants}
+          initial={reduceMotion ? false : "hidden"}
+          whileInView={reduceMotion ? undefined : "visible"}
+          viewport={{ once: true, amount: 0.08 }}
+          className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5"
+        >
+          {toolkitContent.categories.map((category) => (
+            <motion.article
+              key={category.id}
+              variants={cardVariants}
+              className="group/category border border-[#D8D2C7] bg-[#FAF9F6] p-5 transition-colors duration-300 [@media(hover:hover)]:hover:border-[#E65336]/70 [@media(hover:hover)]:hover:bg-[#FDFBF7] sm:p-6"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex min-w-0 items-start gap-3.5 sm:gap-4">
+                  <span className="pt-1 font-mono text-[11px] tracking-[0.12em] text-[#8A8379] transition-colors duration-200 [@media(hover:hover)]:group-hover/category:text-[#E65336]">
+                    {category.number}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg font-semibold uppercase leading-tight tracking-[-0.025em] sm:text-xl">
+                      {category.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-[1.55] text-[#69645C] sm:text-[13px]">
+                      {category.summary}
+                    </p>
+                  </div>
+                </div>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#E3DDD2] text-[#575149] transition-colors duration-200 [@media(hover:hover)]:group-hover/category:border-[#E65336]/40 [@media(hover:hover)]:group-hover/category:text-[#E65336]">
+                  <CategoryIcon name={category.icon as IconName} className="h-4 w-4" />
+                </span>
+              </div>
 
-            return (
-              <motion.div
-                key={cat.id}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{
-                  duration: 0.38,
-                  delay: catIdx * 0.04,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className={`border-b border-[#D8D2C7] transition-colors ${
-                  isOpen ? "bg-[#FAF9F6]/60" : ""
-                }`}
+              <ul
+                aria-label={`${category.title} technologies`}
+                className="mt-5 flex flex-wrap gap-2 border-t border-[#E7E1D7] pt-4"
               >
-                <button
-                  type="button"
-                  onClick={() => toggle(cat.id)}
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  className="group flex w-full items-center justify-between gap-5 px-2 py-6 text-left transition-colors duration-150 hover:bg-[#F0EBE0]/70 sm:px-4 sm:py-7"
-                >
-                  <div className="flex items-center gap-4 sm:gap-6">
-                    {/* Number + Category Icon */}
-                    <div className="flex shrink-0 items-center gap-3">
-                      <span
-                        className={`font-mono text-xs tracking-[0.16em] transition-colors ${
-                          isOpen ? "font-medium text-[#E65336]" : "text-[#5C5852]"
-                        }`}
-                      >
-                        {cat.number}
-                      </span>
-                      <span
-                        className={`flex h-9 w-9 items-center justify-center border transition-colors ${
-                          isOpen
-                            ? "border-[#E65336] bg-[#E65336] text-[#FAF9F6]"
-                            : "border-[#D8D2C7] bg-[#FAF9F6] text-[#5C5852] group-hover:border-[#171717] group-hover:text-[#171717]"
-                        }`}
-                      >
-                        <CategoryIcon
-                          name={cat.icon as IconName}
-                          className="h-4 w-4"
-                        />
-                      </span>
-                    </div>
-
-                    {/* Title + Summary */}
-                    <div>
-                      <span className="font-display text-lg uppercase tracking-tight text-[#171717] sm:text-2xl lg:text-[28px]">
-                        {cat.title}
-                      </span>
-                      <p className="mt-0.5 font-sans text-sm text-[#5C5852]">
-                        {cat.summary}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Count + Toggle Indicator */}
-                  <div className="flex shrink-0 items-center gap-4">
-                    <span className="hidden font-mono text-[11px] tracking-[0.14em] text-[#5C5852] sm:inline">
-                      {cat.items.length} TOOLS
+                {category.items.map((technology) => (
+                  <li
+                    key={technology}
+                    className="group/technology inline-flex min-h-9 max-w-full items-center gap-2 border border-[#E5DFD5] bg-[#F5F1E8]/55 px-2.5 py-1.5 text-[11px] leading-tight text-[#38342E] transition-colors duration-200 [@media(hover:hover)]:hover:border-[#E65336]/45 [@media(hover:hover)]:hover:text-[#171717] sm:text-xs"
+                  >
+                    <span className={`shrink-0 text-[#5C5852] transition-transform duration-200 motion-reduce:transition-none ${technologyIconHover}`}>
+                      <TechIcon name={technology} className="h-3.5 w-3.5" />
                     </span>
-                    <span
-                      className={`flex h-9 w-9 items-center justify-center border transition-all duration-200 ${
-                        isOpen
-                          ? "border-[#E65336] bg-[#E65336] text-[#FAF9F6]"
-                          : "border-[#D8D2C7] bg-[#FAF9F6] text-[#5C5852] group-hover:border-[#171717] group-hover:text-[#171717]"
-                      }`}
-                      aria-hidden="true"
-                    >
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </span>
-                  </div>
-                </button>
+                    <span>{technology}</span>
+                  </li>
+                ))}
+              </ul>
 
-                {/* Interactive Technology Grid */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      role="region"
-                      aria-label={`${cat.title} technologies`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <motion.ul
-                        variants={containerVariants}
-                        initial="hidden"
-                        animate="visible"
-                        className="grid grid-cols-1 gap-3 px-2 pb-8 pt-2 sm:grid-cols-2 sm:px-4 md:grid-cols-3 lg:grid-cols-4 lg:pl-20"
-                      >
-                        {cat.items.map((item) => (
-                          <motion.li
-                            key={item}
-                            variants={itemVariants}
-                            className="group/item flex items-center gap-3.5 border border-[#D8D2C7] bg-[#FAF9F6] px-4 py-3.5 transition-all duration-200 hover:border-[#E65336] hover:bg-[#FDF8F4]"
-                          >
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#D8D2C7]/80 bg-[#F5F1E8] text-[#171717] transition-all duration-200 group-hover/item:-translate-y-0.5 group-hover/item:border-[#E65336]/40 group-hover/item:text-[#E65336]">
-                              <TechIcon name={item} className="h-4 w-4" />
-                            </span>
-                            <span className="font-mono text-xs font-medium tracking-[0.06em] text-[#171717] transition-colors duration-200 group-hover/item:text-[#E65336]">
-                              {item}
-                            </span>
-                          </motion.li>
-                        ))}
-                      </motion.ul>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
-        </div>
+              <div className="mt-4 flex items-center justify-end border-t border-[#E7E1D7] pt-3 text-[#8A8379]">
+                <ArrowUpRight className={`h-4 w-4 transition-transform duration-200 motion-reduce:transition-none ${arrowHover}`} aria-hidden="true" />
+              </div>
+            </motion.article>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

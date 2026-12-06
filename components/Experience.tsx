@@ -1,167 +1,125 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { experienceContent } from "@/data/portfolio";
 
+const revealEase = [0.22, 1, 0.36, 1] as const;
+
 export function Experience() {
+  const reduceMotion = useReducedMotion();
   const { experience, education } = experienceContent;
 
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="dark-section bg-[#171717] py-20 text-[#FAF9F6] sm:py-28 lg:py-32"
+      className="dark-section bg-[#171717] py-16 text-[#FAF9F6] sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 grid grid-cols-1 items-end gap-6 border-b border-[#2E2D2B] pb-10 lg:mb-16 lg:grid-cols-12"
+          transition={{ duration: 0.42, ease: revealEase }}
+          className="mb-8 grid grid-cols-1 items-end gap-4 border-b border-[#353330] pb-6 sm:mb-9 sm:pb-7 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12"
         >
-          <div className="lg:col-span-7">
-            <span className="mb-3 block font-mono text-xs tracking-[0.18em] text-[#88847E]">
+          <div>
+            <span className="mb-3 block font-mono text-[10px] tracking-[0.16em] text-[#A7A29A] sm:text-[11px]">
               {experienceContent.eyebrow}
             </span>
             <h2
               id="experience-heading"
-              className="font-display text-[clamp(2.3rem,5.5vw,4.75rem)] font-normal uppercase leading-[0.92] tracking-[-0.03em] text-[#FAF9F6]"
+              className="font-display text-[clamp(2.45rem,5vw,4.35rem)] font-bold uppercase leading-[0.93] tracking-[-0.06em] text-[#FAF9F6]"
             >
               {experienceContent.heading}
             </h2>
           </div>
-          <div className="lg:col-span-5 lg:pb-1">
-            <p className="max-w-md font-sans text-base leading-relaxed text-[#FAF9F6]/70">
-              {experienceContent.supportingText}
-            </p>
-          </div>
+          <p className="max-w-[440px] text-[14px] leading-[1.7] text-[#FAF9F6]/70 sm:text-base lg:justify-self-end">
+            {experienceContent.supportingText}
+          </p>
         </motion.div>
 
-        {/* Dual-Column Editorial Layout */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* LEFT COLUMN: Professional Experience */}
+        <motion.div
+          initial={reduceMotion ? false : "hidden"}
+          whileInView={reduceMotion ? undefined : "visible"}
+          viewport={{ once: true, amount: 0.12 }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.09, delayChildren: 0.03 } },
+          }}
+          className="grid grid-cols-1 gap-4 lg:grid-cols-[1.2fr_0.8fr] lg:gap-5"
+        >
           <motion.article
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative flex flex-col justify-between border border-[#2E2D2B] bg-[#1C1B1A] p-6 transition-colors duration-200 hover:border-[#E65336]/50 sm:p-9 lg:col-span-7"
+            variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: revealEase } } }}
+            className="group/experience relative border border-[#3B3935] bg-[#1D1C1A] p-5 transition-colors duration-300 [@media(hover:hover)]:hover:border-[#E65336]/55 sm:p-7 lg:p-8"
           >
-            <div>
-              {/* Top Timeline Strip */}
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-[#2E2D2B] pb-5">
-                <div className="flex items-center gap-3">
-                  <span className="font-serif italic text-2xl text-[#E65336]">
-                    01
-                  </span>
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-[#88847E]">
-                    PROFESSIONAL EXPERIENCE
-                  </span>
-                </div>
-                <span className="border border-[#2E2D2B] bg-[#141414] px-3 py-1 font-mono text-[11px] tracking-[0.14em] text-[#FAF9F6]/85">
+            <div className="absolute bottom-7 left-0 top-7 w-[2px] bg-[#E65336] transition-all duration-300 [@media(hover:hover)]:group-hover/experience:top-5 [@media(hover:hover)]:group-hover/experience:bottom-5 motion-reduce:transition-none" aria-hidden="true" />
+            <div className="pl-3 sm:pl-4">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#393733] pb-4">
+                <span className="flex items-center gap-3 font-mono text-[10px] tracking-[0.14em] text-[#A7A29A] sm:text-[11px]">
+                  <span className="font-serif text-xl italic text-[#E65336]">01</span>
+                  PROFESSIONAL EXPERIENCE
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.07em] text-[#C7C1B8] sm:text-[11px]">
                   {experience.duration}
                 </span>
               </div>
 
-              {/* Role & Company */}
-              <h3 className="font-display text-3xl font-normal tracking-tight text-[#FAF9F6] sm:text-4xl">
+              <h3 className="font-display text-[clamp(1.8rem,3.5vw,2.7rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-[#FAF9F6]">
                 {experience.role}
               </h3>
-              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="font-sans text-lg font-medium text-[#FAF9F6]/85 sm:text-xl">
-                  {experience.company}
-                </span>
-                <span className="text-[#88847E]" aria-hidden="true">
-                  ·
-                </span>
-                <span className="font-mono text-xs tracking-[0.14em] text-[#88847E]">
-                  {experience.location}
-                </span>
-              </div>
-
-              {/* Description */}
-              <p className="mt-5 font-sans text-base leading-[1.7] text-[#FAF9F6]/75">
+              <p className="mt-2 font-sans text-base font-medium text-[#E7E2DA] sm:text-lg">
+                {experience.company}
+              </p>
+              <p className="mt-5 max-w-[690px] text-sm leading-[1.75] text-[#FAF9F6]/70 sm:text-[15px]">
                 {experience.description}
               </p>
 
-              {/* Key Areas */}
-              <div className="mt-7 border-t border-[#2E2D2B] pt-6">
-                <span className="mb-4 block font-mono text-[10px] tracking-[0.18em] text-[#88847E]">
-                  KEY AREAS
-                </span>
-                <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="mt-6 border-t border-[#393733] pt-5">
+                <h4 className="mb-3 font-mono text-[10px] tracking-[0.14em] text-[#A7A29A]">KEY AREAS</h4>
+                <ul className="flex flex-wrap gap-2">
                   {experience.keyAreas.map((area) => (
                     <li
                       key={area}
-                      className="flex items-start gap-2.5 font-sans text-sm leading-relaxed text-[#FAF9F6]/80"
+                      className="border border-[#47443F] px-2.5 py-1.5 text-[11px] leading-snug text-[#E7E2DA] sm:text-xs"
                     >
-                      <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#E65336]"
-                        aria-hidden="true"
-                      />
-                      <span>{area}</span>
+                      {area}
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
-
-            {/* Subtle Bottom Accent */}
-            <div className="mt-8 h-px w-12 bg-[#E65336]/60 transition-all duration-300 group-hover:w-20 group-hover:bg-[#E65336]" aria-hidden="true" />
           </motion.article>
 
-          {/* RIGHT COLUMN: Education */}
           <motion.article
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative flex flex-col justify-between border border-[#2E2D2B] bg-[#1C1B1A] p-6 transition-colors duration-200 hover:border-[#E65336]/50 sm:p-9 lg:col-span-5"
+            variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: revealEase } } }}
+            className="group/education relative flex flex-col border border-[#3B3935] bg-[#1D1C1A] p-5 transition-colors duration-300 [@media(hover:hover)]:hover:border-[#E65336]/45 sm:p-7 lg:p-8"
           >
-            <div>
-              {/* Top Timeline Strip */}
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-[#2E2D2B] pb-5">
-                <div className="flex items-center gap-3">
-                  <span className="font-serif italic text-2xl text-[#E65336]">
-                    02
-                  </span>
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-[#88847E]">
-                    EDUCATION
-                  </span>
-                </div>
-                <span className="border border-[#2E2D2B] bg-[#141414] px-3 py-1 font-mono text-[11px] tracking-[0.14em] text-[#FAF9F6]/85">
-                  {education.duration}
-                </span>
-              </div>
-
-              {/* Degree & Institution */}
-              <h3 className="font-display text-3xl font-normal tracking-tight text-[#FAF9F6] sm:text-[34px] sm:leading-[1.12]">
-                {education.degree}
-              </h3>
-
-              <p className="mt-4 font-sans text-lg font-medium leading-snug text-[#FAF9F6]/85">
-                {education.institution}
-              </p>
-
-              {/* Metadata */}
-              <div className="mt-8 space-y-3 border-t border-[#2E2D2B] pt-6">
-                <div className="flex items-center justify-between font-mono text-xs tracking-[0.14em]">
-                  <span className="text-[#88847E]">LOCATION</span>
-                  <span className="text-[#FAF9F6]/85">{education.location}</span>
-                </div>
-                <div className="flex items-center justify-between font-mono text-xs tracking-[0.14em]">
-                  <span className="text-[#88847E]">TIMELINE</span>
-                  <span className="text-[#FAF9F6]/85">{education.duration}</span>
-                </div>
-              </div>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#393733] pb-4">
+              <span className="flex items-center gap-3 font-mono text-[10px] tracking-[0.14em] text-[#A7A29A] sm:text-[11px]">
+                <span className="font-serif text-xl italic text-[#E65336]/80 transition-colors [@media(hover:hover)]:group-hover/education:text-[#E65336]">02</span>
+                EDUCATION
+              </span>
+              <span className="font-mono text-[10px] tracking-[0.07em] text-[#C7C1B8] sm:text-[11px]">
+                {education.duration}
+              </span>
             </div>
 
-            {/* Subtle Bottom Accent */}
-            <div className="mt-8 h-px w-12 bg-[#E65336]/60 transition-all duration-300 group-hover:w-20 group-hover:bg-[#E65336]" aria-hidden="true" />
+            <div className="flex-1">
+              <h3 className="font-display text-2xl font-semibold leading-[1.12] tracking-[-0.035em] text-[#FAF9F6] sm:text-[28px]">
+                {education.degree}
+              </h3>
+              <p className="mt-4 text-[15px] leading-[1.65] text-[#E7E2DA]/85 sm:text-base">
+                {education.institution}
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-[#393733] pt-4 font-mono text-[10px] tracking-[0.08em] text-[#A7A29A] sm:text-[11px]">
+              <span>LOCATION</span>
+              <span className="text-[#E7E2DA]">{education.location}</span>
+            </div>
           </motion.article>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
