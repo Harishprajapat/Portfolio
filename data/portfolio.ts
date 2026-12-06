@@ -13,8 +13,10 @@ export interface ProjectItemData {
   tagline: string;
   role: string;
   description: string;
+  problem: string;
+  features: { title: string; description: string }[];
+  userValue: string;
   techStack: string[];
-  highlights: string[];
   liveUrl: string;
   githubUrl: string;
   screenshot: ProjectScreenshot;
@@ -119,16 +121,27 @@ export const heroContent = {
 export const projectsContent = {
   eyebrow: "01 / SELECTED WORK",
   heading: "SELECTED WORK",
-  supportingText: "Products I've engineered, developed, and brought to life.",
+  supportingText: "Two products. Built from frontend to backend.",
   items: [
     {
       id: "applysmart-ai",
       number: "01",
       name: "ApplySmart AI",
-      tagline: "AI-Powered Resume Analyzer & Career Toolkit",
-      role: "FULL STACK & AI INTEGRATION",
+      tagline: "AI-POWERED CAREER TOOLKIT",
+      role: "AI-POWERED CAREER TOOLKIT",
       description:
-        "An AI-powered resume analysis and career toolkit that evaluates resumes against job descriptions and generates ATS scores, skill-gap reports, and AI-assisted resume improvements.",
+        "An AI-powered resume analysis and career toolkit designed to help job seekers understand how well their resumes align with specific job opportunities.",
+      problem:
+        "Job seekers often struggle to understand resume compatibility with specific job descriptions and identify areas where their resumes need improvement.",
+      features: [
+        { title: "Resume analysis", description: "Upload a resume and receive an AI-powered evaluation." },
+        { title: "ATS scoring", description: "See how your resume performs against a job description." },
+        { title: "Skill gap analysis", description: "Identify missing or underrepresented skills." },
+        { title: "AI resume suggestions", description: "Get recommendations to improve resume content." },
+        { title: "Authentication", description: "Secure accounts with personalized access." },
+      ],
+      userValue:
+        "Helps job seekers identify resume weaknesses, understand job-description alignment, and make informed improvements before applying.",
       techStack: [
         "React.js",
         "TypeScript",
@@ -138,33 +151,36 @@ export const projectsContent = {
         "Google Gemini API",
         "Tailwind CSS",
       ],
-      highlights: [
-        "Built a responsive React and TypeScript frontend.",
-        "Developed backend REST APIs.",
-        "Integrated Google Gemini API.",
-        "Implemented PDF resume-processing workflows.",
-        "Developed AI-powered resume analysis functionality.",
-        "Implemented JWT authentication and protected routes.",
-        "Designed MongoDB schemas and database operations.",
-      ],
       liveUrl: "https://apply-smart-ai-phi.vercel.app/",
       githubUrl: "https://github.com/Harishprajapat/ApplySmart-AI",
       screenshot: {
-        src: "/images/projects/applysmart/other-features.png",
-        alt: "ApplySmart AI application dashboard showing ATS score tracking, resume analysis tools, and career metrics",
-        label: "APPLICATION OVERVIEW",
-        width: 1902,
-        height: 902,
+        src: "/images/projects/applysmart/03-ats-analysis.png",
+        alt: "ApplySmart AI ATS analysis screen showing a resume score, missing skills, and personalized recommendations",
+        label: "ATS ANALYSIS",
+        width: 1537,
+        height: 885,
       },
     },
     {
       id: "tradenova",
       number: "02",
       name: "TradeNova",
-      tagline: "Full-Stack Paper Trading Simulator",
-      role: "FULL STACK APPLICATION",
+      tagline: "FULL STACK PAPER TRADING PLATFORM",
+      role: "FULL STACK PAPER TRADING PLATFORM",
       description:
-        "A full-stack paper trading simulator featuring simulated stock prices, buy/sell functionality, authentication, and portfolio tracking.",
+        "A full-stack paper trading simulator that lets users explore stock trading workflows, execute simulated transactions, and monitor portfolio performance without using real money.",
+      problem:
+        "Beginners need an environment to understand trading workflows and portfolio tracking without risking real money.",
+      features: [
+        { title: "Simulated stock prices", description: "Explore random-walk price movements for virtual stocks." },
+        { title: "Buy and sell", description: "Execute simulated stock transactions." },
+        { title: "Portfolio tracking", description: "Monitor holdings and available virtual balance." },
+        { title: "Average price calculation", description: "Track weighted average purchase prices." },
+        { title: "Profit and loss tracking", description: "Understand portfolio gains and losses." },
+        { title: "Authentication", description: "Keep account access secure." },
+      ],
+      userValue:
+        "Provides a risk-free environment to learn trading workflows, experiment with buy and sell decisions, and understand portfolio performance.",
       techStack: [
         "React.js",
         "Node.js",
@@ -174,15 +190,6 @@ export const projectsContent = {
         "Framer Motion",
         "JWT",
         "Passport.js",
-      ],
-      highlights: [
-        "Developed a custom random-walk stock price simulation.",
-        "Simulated price updates for 20+ virtual stocks.",
-        "Implemented buy and sell functionality.",
-        "Implemented portfolio balance validation.",
-        "Developed weighted average price calculations.",
-        "Built portfolio holdings and P&L tracking.",
-        "Implemented authentication and backend REST APIs.",
       ],
       liveUrl: "https://tradenova-rho.vercel.app/",
       githubUrl: "https://github.com/Harishprajapat/TradeNova",

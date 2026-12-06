@@ -71,9 +71,9 @@ export function Hero() {
             transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="order-3 md:mb-4"
           >
-            <p className="font-display text-[clamp(2rem,4.1vw,3.45rem)] font-bold uppercase tracking-[-0.055em]">
+            <p className="font-display text-[clamp(2.15rem,4.35vw,3.65rem)] font-bold uppercase tracking-[-0.055em]">
               <span className="block leading-[0.94]">{heroContent.firstName}</span>
-              <span className="mt-[0.1em] block font-serif font-normal italic leading-[1.02] tracking-[-0.035em] text-[#E65336]">{heroContent.lastName}</span>
+              <span className="mt-[0.1em] ml-[0.13em] block font-serif font-normal italic leading-[1.02] tracking-[-0.035em] text-[#E65336]">{heroContent.lastName}</span>
             </p>
           </motion.div>
 
