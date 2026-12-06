@@ -41,8 +41,8 @@ export function Projects() {
 
         {/* Project Showcase Rows */}
         <div className="border-b border-[#2E2D2B]">
-          {projectsContent.items.map((project) => (
-            <ProjectItem key={project.id} project={project} />
+          {projectsContent.items.map((project, index) => (
+            <ProjectItem key={project.id} project={project} index={index} />
           ))}
         </div>
       </div>

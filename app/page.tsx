@@ -7,6 +7,7 @@ import { About } from "@/components/About";
 import { Exploring } from "@/components/Exploring";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { FloatingConnect } from "@/components/FloatingConnect";
 
 export default function HomePage() {
   return (
@@ -31,6 +32,7 @@ export default function HomePage() {
       </main>
 
       <Footer />
+      <FloatingConnect />
     </div>
   );
 }

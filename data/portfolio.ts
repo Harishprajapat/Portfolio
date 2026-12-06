@@ -17,7 +17,7 @@ export interface ProjectItemData {
   highlights: string[];
   liveUrl: string;
   githubUrl: string;
-  screenshots: ProjectScreenshot[];
+  screenshot: ProjectScreenshot;
 }
 
 export type TechCategoryIcon =
@@ -27,11 +27,6 @@ export type TechCategoryIcon =
   | "sparkles"
   | "terminal"
   | "layers";
-
-export interface SkillItem {
-  name: string;
-  category: string;
-}
 
 export interface SkillCategory {
   id: string;
@@ -48,7 +43,8 @@ export interface ExperienceItem {
   company: string;
   duration: string;
   location: string;
-  responsibilities: string[];
+  description: string;
+  keyAreas: string[];
 }
 
 export interface EducationItem {
@@ -58,11 +54,12 @@ export interface EducationItem {
   location: string;
 }
 
-export interface ExploringItem {
+export interface EngineeringFocusItem {
   number: string;
-  title: string;
-  detail: string;
-  focusTag: string;
+  category: string;
+  description: string;
+  focusAreas: string[];
+  techLabels: string[];
 }
 
 export const siteConfig = {
@@ -84,7 +81,7 @@ export const siteConfig = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   socials: {
     github: "https://github.com/Harishprajapat",
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+    linkedin: "https://www.linkedin.com/in/harish-prajapat/",
   },
 } as const;
 
@@ -99,11 +96,11 @@ export const navLinks = [
 export const heroContent = {
   nameLabel: "HARISH PRAJAPAT",
   designationLabel: "FULL STACK DEVELOPER · INDIA",
-  headlineLine1: "FULL-STACK PRODUCTS.",
-  headlineLine2Prefix: "BUILT ",
-  headlineLine2Highlight: "END TO END.",
+  headlineLine1: "FULL-STACK ENGINEERING.",
+  headlineLine2Prefix: "AI-POWERED ",
+  headlineLine2Highlight: "PRODUCTS.",
   supportingCopy:
-    "I'm Harish, a full-stack developer building responsive web applications, backend APIs and AI-powered products. I enjoy working across the stack, from frontend architecture and database design to deployment.",
+    "I'm Harish, a full-stack developer building responsive web applications, robust backend APIs and AI-powered products. I enjoy working across the stack, from frontend architecture and database design to deployment.",
   primaryCta: {
     label: "EXPLORE MY WORK",
     href: "#work",
@@ -128,7 +125,7 @@ export const projectsContent = {
       tagline: "AI-Powered Resume Analyzer & Career Toolkit",
       role: "FULL STACK & AI INTEGRATION",
       description:
-        "An AI-powered career toolkit that analyzes resumes against job descriptions and generates ATS scores, skill-gap reports, and AI-assisted resume improvements.",
+        "An AI-powered resume analysis and career toolkit that evaluates resumes against job descriptions and generates ATS scores, skill-gap reports, and AI-assisted resume improvements.",
       techStack: [
         "React.js",
         "TypeScript",
@@ -143,43 +140,19 @@ export const projectsContent = {
         "Developed backend REST APIs.",
         "Integrated Google Gemini API.",
         "Implemented PDF resume-processing workflows.",
-        "Developed structured AI analysis functionality.",
+        "Developed AI-powered resume analysis functionality.",
         "Implemented JWT authentication and protected routes.",
         "Designed MongoDB schemas and database operations.",
-        "Deployed the application.",
       ],
       liveUrl: "https://apply-smart-ai-phi.vercel.app/",
       githubUrl: "https://github.com/Harishprajapat/ApplySmart-AI",
-      screenshots: [
-        {
-          src: "/images/projects/applysmart/other-features.png",
-          alt: "ApplySmart AI workspace dashboard showing applications, average ATS signal, and action tools",
-          label: "AI WORKSPACE",
-          width: 1902,
-          height: 902,
-        },
-        {
-          src: "/images/projects/applysmart/03-ats-analysis.png",
-          alt: "ApplySmart AI ATS readout showing score, missing skills, and recruiter signal breakdown",
-          label: "ATS ANALYSIS",
-          width: 1537,
-          height: 885,
-        },
-        {
-          src: "/images/projects/applysmart/02-resume-upload.png",
-          alt: "ApplySmart AI resume PDF upload and target job description input interface",
-          label: "RESUME & JD INPUT",
-          width: 1916,
-          height: 911,
-        },
-        {
-          src: "/images/projects/applysmart/01-dashboard.png",
-          alt: "ApplySmart AI product landing page",
-          label: "OVERVIEW",
-          width: 1897,
-          height: 905,
-        },
-      ],
+      screenshot: {
+        src: "/images/projects/applysmart/other-features.png",
+        alt: "ApplySmart AI application dashboard showing ATS score tracking, resume analysis tools, and career metrics",
+        label: "APPLICATION OVERVIEW",
+        width: 1902,
+        height: 902,
+      },
     },
     {
       id: "tradenova",
@@ -188,7 +161,7 @@ export const projectsContent = {
       tagline: "Full-Stack Paper Trading Simulator",
       role: "FULL STACK APPLICATION",
       description:
-        "A full-stack paper trading simulator featuring simulated market prices, buy/sell functionality, authentication, and portfolio tracking.",
+        "A full-stack paper trading simulator featuring simulated stock prices, buy/sell functionality, authentication, and portfolio tracking.",
       techStack: [
         "React.js",
         "Node.js",
@@ -200,33 +173,23 @@ export const projectsContent = {
         "Passport.js",
       ],
       highlights: [
-        "Created a custom stock price simulation engine using a random-walk algorithm.",
+        "Developed a custom random-walk stock price simulation.",
         "Simulated price updates for 20+ virtual stocks.",
-        "Implemented buy/sell trading functionality.",
-        "Implemented balance validation.",
-        "Implemented weighted average price calculations.",
+        "Implemented buy and sell functionality.",
+        "Implemented portfolio balance validation.",
+        "Developed weighted average price calculations.",
         "Built portfolio holdings and P&L tracking.",
-        "Developed secure authentication.",
-        "Designed backend REST APIs.",
+        "Implemented authentication and backend REST APIs.",
       ],
       liveUrl: "https://tradenova-rho.vercel.app/",
       githubUrl: "https://github.com/Harishprajapat/TradeNova",
-      screenshots: [
-        {
-          src: "/images/projects/tradenova/01-trading-dashboard.png",
-          alt: "TradeNova paper trading dashboard displaying virtual cash balance, equity curve, and watchlist",
-          label: "TRADING DASHBOARD",
-          width: 1903,
-          height: 892,
-        },
-        {
-          src: "/images/projects/tradenova/03-buy-sell.png",
-          alt: "TradeNova orders screen listing executed simulated buy and sell transactions",
-          label: "ORDERS & EXECUTION",
-          width: 1876,
-          height: 878,
-        },
-      ],
+      screenshot: {
+        src: "/images/projects/tradenova/01-trading-dashboard.png",
+        alt: "TradeNova paper trading simulator dashboard displaying virtual portfolio equity, watchlist, and simulated stock prices",
+        label: "TRADING DASHBOARD",
+        width: 1903,
+        height: 892,
+      },
     },
   ] satisfies ProjectItemData[],
 };
@@ -236,6 +199,14 @@ export const toolkitContent = {
   heading: "THE ENGINEERING TOOLKIT",
   supportingText:
     "Technologies and tools I use to build complete digital products.",
+  primaryStackLabel: "MY PRIMARY STACK",
+  primaryStack: [
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+  ],
   categories: [
     {
       id: "frontend",
@@ -316,7 +287,7 @@ export const toolkitContent = {
 
 export const experienceContent = {
   eyebrow: "03 / BACKGROUND",
-  heading: "PROFESSIONAL EXPERIENCE",
+  heading: "EXPERIENCE & EDUCATION",
   supportingText:
     "Industry internship experience paired with a Computer Engineering foundation.",
   experience: {
@@ -325,17 +296,20 @@ export const experienceContent = {
     company: "Holistic Infosystem Pvt. Ltd.",
     duration: "September 2026 – November 2026",
     location: "Mumbai, Maharashtra",
-    responsibilities: [
-      "Worked with Oracle Integration Cloud (OIC) and BI Publisher.",
-      "Assisted in troubleshooting enterprise integration failures.",
-      "Worked with Oracle Fusion integrations and SQL queries.",
-      "Supported integration testing and migration activities.",
-      "Assisted in technical issue investigation.",
+    description:
+      "Worked with Oracle Integration Cloud, BI Publisher, Oracle Fusion integrations, and SQL while supporting enterprise integration troubleshooting, testing, and migration activities.",
+    keyAreas: [
+      "Oracle Integration Cloud",
+      "BI Publisher",
+      "Oracle Fusion Integrations",
+      "SQL",
+      "Integration troubleshooting",
+      "Testing and migration activities",
     ],
   } satisfies ExperienceItem,
   education: {
     degree: "B.E. Computer Engineering",
-    institution: "Shivajirao S. Jondhle College of Engineering & Technology",
+    institution: "Shivajirao S. Jondhale College of Engineering & Technology",
     duration: "2022–2026",
     location: "Mumbai, Maharashtra",
   } satisfies EducationItem,
@@ -343,49 +317,66 @@ export const experienceContent = {
 
 export const aboutContent = {
   eyebrow: "04 / ABOUT",
-  headlineLine1: "CURIOUS BY NATURE.",
-  headlineLine2: "A BUILDER BY HABIT.",
-  paragraphs: [
-    "My foundation in Computer Engineering trained me to break complex systems down to first principles—how requests travel, how schemas hold up under real data, and where edge cases hide.",
-    "Building full-stack products taught me to care equally about both sides of the wire: clean React and TypeScript interfaces on the surface, paired with deliberate Express APIs, authentication boundaries, and MongoDB or SQL models underneath.",
-    "Whether I am integrating Google Gemini into structured document analysis or simulating market state in a paper trading engine, I learn fastest by shipping complete software, debugging failures directly, and refining the architecture until it feels effortless to use.",
-  ],
+  headlineLine1: "ENGINEERING WITH PURPOSE.",
+  headlineLine2: "BUILDING WITH INTENT.",
+  intro:
+    "I'm a Computer Engineering graduate and Full Stack Developer focused on building complete, production-ready web applications—combining clean React and TypeScript interfaces with structured backend APIs, database architecture, and practical AI integrations.",
+  philosophy:
+    "I believe good software starts with understanding the problem, making thoughtful technical decisions, and building solutions that work reliably.",
   details: [
-    { label: "DEGREE", value: "B.E. Computer Engineering (2022–2026)" },
-    { label: "BASE", value: "Mumbai, Maharashtra, India" },
-    { label: "RELOCATION", value: "Open to Relocation" },
-    { label: "FOCUS", value: "Full Stack & AI Product Engineering" },
+    { label: "EDUCATION", value: "B.E. Computer Engineering" },
+    { label: "LOCATION", value: "Mumbai, India" },
+    { label: "MOBILITY", value: "Open to Relocation" },
+    { label: "ENGINEERING FOCUS", value: "Full Stack & AI Product Development" },
   ],
 };
 
-export const exploringContent = {
-  eyebrow: "05 / CURRENTLY EXPLORING",
-  heading: "CURRENTLY EXPLORING",
+export const engineeringFocusContent = {
+  eyebrow: "05 / ENGINEERING FOCUS",
+  heading: "ENGINEERING FOCUS",
   supportingText:
-    "Ongoing engineering topics and product-building areas I spend time studying and prototyping.",
+    "Core technical domains where I concentrate my system design, backend engineering, and product development efforts.",
   items: [
     {
       number: "01",
-      title: "STRUCTURED AI WORKFLOWS",
-      focusTag: "GEMINI / OPENAI / CLAUDE",
-      detail:
-        "Designing reliable prompt pipelines, schema-constrained LLM outputs, and document-parsing flows that integrate cleanly into production web apps.",
+      category: "AI INTEGRATION",
+      description:
+        "Integrating large language models into practical web workflows with deterministic schemas and reliable document parsing.",
+      focusAreas: [
+        "LLM API integration",
+        "Structured AI outputs",
+        "Document processing",
+        "AI-powered application workflows",
+      ],
+      techLabels: ["Google Gemini", "OpenAI / Claude", "JSON Schemas"],
     },
     {
       number: "02",
-      title: "BACKEND ARCHITECTURE & API RELIABILITY",
-      focusTag: "NODE.JS / REST / AUTH",
-      detail:
-        "Refining modular Express middleware, input validation, JWT/session security patterns, and predictable error contracts.",
+      category: "BACKEND ENGINEERING",
+      description:
+        "Designing maintainable server architectures with clean route boundaries, stateless authentication, and predictable error contracts.",
+      focusAreas: [
+        "REST API architecture",
+        "Authentication",
+        "Error handling",
+        "Backend reliability",
+      ],
+      techLabels: ["Node.js", "Express.js", "JWT / REST"],
     },
     {
       number: "03",
-      title: "DATABASE DESIGN & DEPLOYMENT FLOWS",
-      focusTag: "MONGODB / SQL / CLOUD",
-      detail:
-        "Practicing clean data modeling across MongoDB and SQL alongside practical cloud deployment workflows on Vercel, Render, and Railway.",
+      category: "DATA & DEPLOYMENT",
+      description:
+        "Structuring relational and document data models alongside straightforward, reliable cloud deployment pipelines.",
+      focusAreas: [
+        "MongoDB",
+        "SQL",
+        "Database design",
+        "Application deployment",
+      ],
+      techLabels: ["MongoDB", "SQL", "Vercel / Render"],
     },
-  ] satisfies ExploringItem[],
+  ] satisfies EngineeringFocusItem[],
 };
 
 export const contactContent = {

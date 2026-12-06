@@ -126,7 +126,7 @@ export function Hero() {
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
               style={{ perspective: 900 }}
-              className="mx-auto max-w-md lg:max-w-none"
+              className="mx-auto max-w-sm sm:max-w-md lg:ml-auto lg:max-w-[440px]"
             >
               <motion.figure
                 style={
