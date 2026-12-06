@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#171717" />
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#88847E" stroke-opacity="0.35" stroke-width="1.5" />
+  <text
+    x="46%"
+    y="53%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    fill="#F5F1E8"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="22"
+    font-weight="600"
+    letter-spacing="-1"
+  >
+    HP
+  </text>
+  <circle cx="49" cy="40" r="3" fill="#E65336" />
+</svg>
