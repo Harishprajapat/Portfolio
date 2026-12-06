@@ -94,13 +94,14 @@ export const navLinks = [
 ] as const;
 
 export const heroContent = {
-  nameLabel: "HARISH PRAJAPAT",
-  designationLabel: "FULL STACK DEVELOPER · INDIA",
-  headlineLine1: "FULL-STACK ENGINEERING.",
-  headlineLine2Prefix: "AI-POWERED ",
-  headlineLine2Highlight: "PRODUCTS.",
+  identifierLabel: "PORTFOLIO · FULL STACK DEVELOPER",
+  roleLine1: "FULL STACK",
+  roleLine2: "DEVELOPER",
+  techLabels: ["REACT.JS", "NODE.JS", "MONGODB", "AI INTEGRATION"],
+  firstName: "HARISH",
+  lastName: "PRAJAPAT",
   supportingCopy:
-    "I'm Harish, a full-stack developer building responsive web applications, robust backend APIs and AI-powered products. I enjoy working across the stack, from frontend architecture and database design to deployment.",
+    "I build responsive web applications, robust backend APIs and AI-powered products, combining frontend engineering with practical backend development.",
   primaryCta: {
     label: "EXPLORE MY WORK",
     href: "#work",
@@ -109,8 +110,10 @@ export const heroContent = {
     label: "DOWNLOAD RESUME",
     href: siteConfig.resumeUrl,
   },
-  availabilityLine1: "AVAILABLE FOR OPPORTUNITIES",
-  availabilityLine2: "MUMBAI, INDIA · OPEN TO RELOCATION",
+  availabilityStatus: "AVAILABLE FOR OPPORTUNITIES",
+  locationLabel: "MUMBAI, INDIA",
+  relocationLabel: "OPEN TO RELOCATION",
+  scrollLabel: "SCROLL TO EXPLORE",
 };
 
 export const projectsContent = {
