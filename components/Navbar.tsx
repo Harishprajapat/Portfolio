@@ -20,30 +20,51 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = navLinks.map((l) => l.id);
-    const elements = sectionIds
+    const sectionIds = [
+      "top",
+      ...navLinks.slice(0, 4).map((link) => link.id),
+      "engineering-focus",
+      navLinks[4].id,
+    ];
+    const sections = sectionIds
       .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+      .filter((section): section is HTMLElement => section !== null);
+    const footer = document.querySelector<HTMLElement>("footer");
+    let frame = 0;
 
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
+    const updateActiveSection = () => {
+      frame = 0;
+      const readingLine = 64 + 8;
+      const currentSection = [...sections, ...(footer ? [footer] : [])].find(
+        (section) => {
+          const rect = section.getBoundingClientRect();
+          return rect.top <= readingLine && rect.bottom > readingLine;
         }
-      },
-      {
-        rootMargin: "-30% 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
+      );
+      const nextActiveId = navLinks.some((link) => link.id === currentSection?.id)
+        ? currentSection?.id ?? ""
+        : "";
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      setActiveSection((current) => current === nextActiveId ? current : nextActiveId);
+    };
+
+    const scheduleUpdate = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("hashchange", scheduleUpdate);
+    window.addEventListener("popstate", scheduleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("hashchange", scheduleUpdate);
+      window.removeEventListener("popstate", scheduleUpdate);
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -87,6 +108,7 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
+                  onClick={() => setActiveSection(link.id)}
                   aria-current={isActive ? "location" : undefined}
                   className={`relative py-1 font-mono text-xs tracking-[0.16em] transition-colors duration-200 ${
                     isActive
@@ -154,7 +176,11 @@ export function Navbar() {
                     <a
                       key={link.href}
                       href={link.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => {
+                        setActiveSection(link.id);
+                        setMobileOpen(false);
+                      }}
+                      aria-current={isActive ? "location" : undefined}
                       className="group flex items-baseline justify-between border-b border-[#D8D2C7] py-4"
                     >
                       <div className="flex items-baseline gap-4">
