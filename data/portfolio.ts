@@ -74,8 +74,8 @@ export const siteConfig = {
   availability: "AVAILABLE FOR OPPORTUNITIES",
   relocation: "OPEN TO RELOCATION",
   email: "harishprajapat.dev@gmail.com",
-  resumeUrl: "/Harish-Prajapat-Resume.pdf",
-  resumeFileName: "Harish-Prajapat-Resume.pdf",
+  resumeUrl: "/Harishkumar-Prajapat-Resume.pdf",
+  resumeFileName: "Harishkumar-Prajapat-Resume.pdf",
   profileImage: {
     src: "/images/harish-profile.jpg",
     alt: "Harish Prajapat — Full Stack Developer in Mumbai, India",
