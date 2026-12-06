@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import type { PointerEvent } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -13,8 +13,8 @@ export function Hero() {
   const smoothRotateX = useSpring(rotateX, { stiffness: 180, damping: 24 });
   const smoothRotateY = useSpring(rotateY, { stiffness: 180, damping: 24 });
 
-  const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion) return;
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || event.pointerType === "touch") return;
     const rect = event.currentTarget.getBoundingClientRect();
     rotateY.set(((event.clientX - rect.left) / rect.width - 0.5) * 3.5);
     rotateX.set(-((event.clientY - rect.top) / rect.height - 0.5) * 3.5);
@@ -29,15 +29,15 @@ export function Hero() {
     <section
       id="top"
       aria-label="Introduction"
-      className="flex min-h-[100svh] flex-col bg-[#F5F1E8] pt-16 text-[#171717] md:min-h-[calc(100svh-4rem)] md:pt-0"
+      className="flex min-h-[100svh] flex-col bg-[#F5F1E8] pt-16 text-[#171717]"
     >
-      <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-stretch gap-8 px-5 py-7 sm:px-8 sm:py-10 md:items-center md:grid-cols-[minmax(0,1.48fr)_minmax(260px,0.82fr)] md:gap-9 md:px-10 md:py-8 lg:grid-cols-[minmax(0,1.52fr)_minmax(320px,0.8fr)] lg:gap-14 lg:px-12 lg:py-10">
+      <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-stretch gap-x-8 gap-y-5 px-5 py-5 sm:px-8 sm:py-7 md:items-center md:grid-cols-[minmax(0,1.48fr)_minmax(260px,0.82fr)] md:gap-y-0 md:px-10 md:py-6 lg:grid-cols-[minmax(0,1.52fr)_minmax(320px,0.8fr)] lg:gap-x-14 lg:px-12 lg:py-7">
         <div className="contents md:block">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 mb-1 flex items-center gap-2.5 border-b border-[#D8D2C7] pb-3 md:mb-6 md:border-0 md:pb-0"
+            className="order-1 mb-1 flex items-center gap-2.5 border-b border-[#D8D2C7] pb-3 md:mb-5 md:border-0 md:pb-0"
           >
             <span className="h-2 w-2 rounded-full bg-[#E65336]" aria-hidden="true" />
             <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-[#5C5852] sm:text-[11px]">
@@ -71,9 +71,9 @@ export function Hero() {
             transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="order-3 md:mb-4"
           >
-            <p className="font-display text-[clamp(2rem,4.1vw,3.45rem)] font-bold uppercase leading-[0.88] tracking-[-0.055em]">
-              <span className="block">{heroContent.firstName}</span>
-              <span className="block font-serif font-normal italic tracking-[-0.035em] text-[#E65336]">{heroContent.lastName}</span>
+            <p className="font-display text-[clamp(2rem,4.1vw,3.45rem)] font-bold uppercase tracking-[-0.055em]">
+              <span className="block leading-[0.94]">{heroContent.firstName}</span>
+              <span className="mt-[0.1em] block font-serif font-normal italic leading-[1.02] tracking-[-0.035em] text-[#E65336]">{heroContent.lastName}</span>
             </p>
           </motion.div>
 
@@ -117,20 +117,20 @@ export function Hero() {
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="order-5 mx-auto w-full max-w-[330px] md:order-none md:max-w-none"
         >
-          <div onMouseMove={handleMouseMove} onMouseLeave={resetTilt} style={{ perspective: 900 }}>
+          <div onPointerMove={handlePointerMove} onPointerLeave={resetTilt} style={{ perspective: 900 }}>
             <motion.figure
               style={prefersReducedMotion ? undefined : { rotateX: smoothRotateX, rotateY: smoothRotateY }}
-              className="group relative border border-[#D8D2C7] bg-[#FAF9F6] p-2.5 shadow-[0_20px_50px_-34px_rgba(23,23,23,0.4)] transition-colors duration-300 hover:border-[#171717]/40 sm:p-3"
+              className="group relative border border-[#D8D2C7] bg-[#FAF9F6] p-2.5 shadow-[0_20px_50px_-34px_rgba(23,23,23,0.4)] transition-colors duration-300 [@media(hover:hover)]:hover:border-[#171717]/40 sm:p-3 md:mx-auto md:max-w-[360px] lg:max-w-[400px] xl:max-w-[420px]"
             >
-              <span aria-hidden="true" className="absolute -right-px -top-px z-10 h-7 w-7 border-r-2 border-t-2 border-[#E65336]" />
+              <span aria-hidden="true" className="absolute -right-px -top-px z-10 h-7 w-7 border-r-2 border-t-2 border-[#E65336] transition-all duration-300 [@media(hover:hover)]:group-hover:h-9 [@media(hover:hover)]:group-hover:w-9 [@media(hover:hover)]:group-hover:border-r-[3px] [@media(hover:hover)]:group-hover:border-t-[3px]" />
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#ECE6DA]">
                 <Image
                   src={siteConfig.profileImage.src}
                   alt={siteConfig.profileImage.alt}
                   fill
-                  priority
+                  loading="eager"
                   sizes="(max-width: 767px) 330px, (max-width: 1100px) 36vw, 420px"
-                  className="object-cover object-[50%_15%] grayscale-[12%] transition-all duration-700 ease-out group-hover:scale-[1.025] group-hover:grayscale-0 motion-reduce:group-hover:scale-100"
+                  className="object-cover object-[50%_15%] grayscale-[12%] transition-all duration-700 ease-out [@media(hover:hover)]:group-hover:scale-[1.04] [@media(hover:hover)]:group-hover:grayscale-0 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
               </div>
               <figcaption className="mt-2.5 flex items-center justify-between border-t border-[#D8D2C7] pt-2.5 font-mono text-[9px] tracking-[0.12em] text-[#5C5852] sm:text-[10px]">
