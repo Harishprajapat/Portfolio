@@ -99,7 +99,7 @@ export const heroContent = {
   identifierLabel: "PORTFOLIO · FULL STACK DEVELOPER",
   roleLine1: "FULL STACK",
   roleLine2: "DEVELOPER",
-  techLabels: ["REACT.JS", "NODE.JS", "MONGODB", "AI INTEGRATION"],
+  techLabels: ["REACT.JS", "NODE.JS", "MONGODB", "AI INTEGRATION", "JavaScript"],
   firstName: "HARISH",
   lastName: "PRAJAPAT",
   supportingCopy:
@@ -349,51 +349,59 @@ export const engineeringFocusContent = {
   items: [
     {
       number: "01",
-      category: "AI INTEGRATION",
+      category: "AI & INTELLIGENT APPLICATIONS",
       description:
-        "Integrating large language models into practical web workflows with deterministic schemas and reliable document parsing.",
+        "Building AI-powered application workflows that connect language models with practical product functionality.",
       focusAreas: [
-        "LLM API integration",
-        "Structured AI outputs",
-        "Document processing",
-        "AI-powered application workflows",
+        "LLM API Integration",
+        "Structured AI Responses",
+        "Document Processing",
+        "AI-Powered Application Workflows",
       ],
-      techLabels: ["Google Gemini", "OpenAI / Claude", "JSON Schemas"],
+      techLabels: ["Google Gemini", "OpenAI", "Claude API", "JSON Schemas"],
     },
     {
       number: "02",
-      category: "BACKEND ENGINEERING",
+      category: "BACKEND & SYSTEM ENGINEERING",
       description:
-        "Designing maintainable server architectures with clean route boundaries, stateless authentication, and predictable error contracts.",
+        "Developing reliable backend systems with structured APIs, authentication, and maintainable application architecture.",
       focusAreas: [
-        "REST API architecture",
-        "Authentication",
-        "Error handling",
-        "Backend reliability",
+        "REST API Architecture",
+        "Authentication and Authorization",
+        "Error Handling",
+        "Backend Reliability",
       ],
-      techLabels: ["Node.js", "Express.js", "JWT / REST"],
+      techLabels: ["Node.js", "Express.js", "JWT", "REST APIs"],
     },
     {
       number: "03",
-      category: "DATA & DEPLOYMENT",
+      category: "DATA & ENTERPRISE INTEGRATIONS",
       description:
-        "Structuring relational and document data models alongside straightforward, reliable cloud deployment pipelines.",
+        "Working with structured data, database systems, and enterprise integration platforms to support reliable application workflows.",
       focusAreas: [
-        "MongoDB",
-        "SQL",
-        "Database design",
-        "Application deployment",
+        "MongoDB and SQL",
+        "Database Design",
+        "Oracle Integration Cloud",
+        "Enterprise System Integrations",
       ],
-      techLabels: ["MongoDB", "SQL", "Vercel / Render"],
+      techLabels: ["MongoDB", "SQL", "Oracle OIC", "Oracle Fusion"],
     },
   ] satisfies EngineeringFocusItem[],
 };
 
 export const contactContent = {
-  eyebrow: "06 / CONTACT",
+  eyebrow: "06 / GET IN TOUCH",
   headlineLine1: "LET'S BUILD",
-  headlineLine2: "SOMETHING USEFUL.",
-  supportingText:
-    "Have an opportunity, a project idea, or an interesting engineering problem? Let's connect.",
+  headlineLine2: "SOMETHING MEANINGFUL.",
+  supportingText: [
+    "Have an opportunity, a project idea, or an interesting engineering challenge?",
+    "I'd love to hear about it. Let's connect.",
+  ],
   email: siteConfig.email,
+  professionalDetails: [
+    { label: "NAME", value: "Harish Prajapat" },
+    { label: "ROLE", value: "Full Stack Developer/ Software Developer" },
+    { label: "LOCATION", value: "Mumbai, India" },
+    { label: "RELOCATION", value: "Open to Relocation" },
+  ],
 };
