@@ -101,7 +101,7 @@ export const heroContent = {
   firstName: "HARISH",
   lastName: "PRAJAPAT",
   supportingCopy:
-    "I build responsive web applications, robust backend APIs and AI-powered products, combining frontend engineering with practical backend development.",
+    "I'm Harish, a full-stack developer building responsive web applications, robust backend APIs and AI-powered products.",
   primaryCta: {
     label: "EXPLORE MY WORK",
     href: "#work",
